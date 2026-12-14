@@ -88,13 +88,11 @@ export const useSearchForPontusXAccountsByName = (
       ? undefined
       : namedAccounts?.list
           .filter(account => hasTextMatchesForAll(account.name, nameFragments))
-          .map(
-            (account): AccountNameSearchRuntimeMatch => ({
-              network,
-              layer: 'pontusxtest',
-              address: account.address,
-            }),
-          )
+          .map((account): AccountNameSearchRuntimeMatch => ({
+            network,
+            layer: 'pontusxtest',
+            address: account.address,
+          }))
 
   const {
     isLoading: areAccountsLoading,

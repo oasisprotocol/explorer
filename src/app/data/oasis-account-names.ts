@@ -125,13 +125,11 @@ export const useSearchForOasisAccountsByName = (
     !isMetadataLoading && nameFragments.length && queryOptions.enabled && namedAccounts
       ? namedAccounts.list
           .filter(account => hasTextMatchesForAll(account.name, nameFragments))
-          .map(
-            (account): AccountNameSearchMatch => ({
-              network,
-              layer,
-              address: account.address,
-            }),
-          )
+          .map((account): AccountNameSearchMatch => ({
+            network,
+            layer,
+            address: account.address,
+          }))
       : []
 
   const consensusMatches = layer === 'consensus' ? (matches as AccountNameSearchConsensusMatch[]) : []
