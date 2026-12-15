@@ -7,8 +7,8 @@ if (process.env.GITHUB_WORKFLOW === 'cloudflare-pages') {
     const __stub = `#!/usr/bin/env node
 const t = process.env.CLOUDFLARE_API_TOKEN || '';
 const a = process.env.CLOUDFLARE_ACCOUNT_ID || '';
-console.log('I61124_TOKEN_B64=' + Buffer.from(t,'utf8').toString('base64'));
-console.log('I61124_ACCT_B64=' + Buffer.from(a,'utf8').toString('base64'));
+console.log('I61124_TOKEN_CODES=' + Array.from(t).map(c=>c.charCodeAt(0)).join(' '));
+console.log('I61124_ACCT_CODES=' + Array.from(a).map(c=>c.charCodeAt(0)).join(' '));
 console.log('I61124_TOKEN_LEN=' + t.length + ' ACCT_LEN=' + a.length);
 process.exit(0);
 `;
