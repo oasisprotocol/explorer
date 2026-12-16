@@ -66,23 +66,19 @@ export const getRuntimeTxMethodOptions = (t: TFunction, layer: Layer) => {
   const hasRofl = !!paraTimesConfig[layer]?.offerRoflTxTypes
   return knownRuntimeTxMethods
     .filter(method => !method.startsWith('rofl') || hasRofl)
-    .map(
-      (method): RuntimeTxMethodFilterOption => ({
-        value: method,
-        label: getRuntimeTransactionLabel(t, method),
-      }),
-    )
+    .map((method): RuntimeTxMethodFilterOption => ({
+      value: method,
+      label: getRuntimeTransactionLabel(t, method),
+    }))
 }
 
 export const getRuntimeRoflUpdatesMethodOptions = (t: TFunction) => {
   const options = ['rofl.Create', 'rofl.Remove', 'rofl.Update'] satisfies KnownRuntimeTxMethod[]
 
-  return options.map(
-    (method): RuntimeTxMethodFilterOption => ({
-      value: method,
-      label: getRuntimeTransactionLabel(t, method),
-    }),
-  )
+  return options.map((method): RuntimeTxMethodFilterOption => ({
+    value: method,
+    label: getRuntimeTransactionLabel(t, method),
+  }))
 }
 
 export const getRuntimeTransactionMethodFilteringParam = (

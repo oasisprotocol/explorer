@@ -39,14 +39,7 @@ export type ConditionalResults<T> = { isLoading: boolean; isError?: boolean; res
 
 type SearchResultItemCore = HasScope & {
   resultType:
-    | 'block'
-    | 'transaction'
-    | 'account'
-    | 'contract'
-    | 'token'
-    | 'proposal'
-    | 'roflApp'
-    | 'validator'
+    'block' | 'transaction' | 'account' | 'contract' | 'token' | 'proposal' | 'roflApp' | 'validator'
 }
 
 export type BlockResult = SearchResultItemCore & (RuntimeBlock | Block) & { resultType: 'block' }

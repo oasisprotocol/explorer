@@ -122,12 +122,10 @@ const typeTestExhaustiveArray =
   undefined as unknown as ConsensusTxMethod satisfies (typeof knownConsensusTxMethods)[number]
 
 export const getConsensusTxMethodOptions = (t: TFunction) =>
-  knownConsensusTxMethods.map(
-    (method): ConsensusTransactionTypeFilterOption => ({
-      value: method,
-      label: getConsensusTransactionLabel(t, method),
-    }),
-  )
+  knownConsensusTxMethods.map((method): ConsensusTransactionTypeFilterOption => ({
+    value: method,
+    label: getConsensusTransactionLabel(t, method),
+  }))
 
 export const getConsensusTransactionMethodFilteringParam = (
   method: ConsensusTxMethodFilterOption,

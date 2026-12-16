@@ -51,15 +51,13 @@ export const useAllVotes = (network: Network, proposalId: number): AllVotesData 
   } = useValidatorMap(network)
   const { isLoading, isError, data } = query
 
-  const extendedVotes = (data?.data.votes || []).map(
-    (vote, index): ExtendedVote => ({
-      ...vote,
-      index,
-      areValidatorsLoading,
-      haveValidatorsFailed,
-      validator: validators.get(vote.address),
-    }),
-  )
+  const extendedVotes = (data?.data.votes || []).map((vote, index): ExtendedVote => ({
+    ...vote,
+    index,
+    areValidatorsLoading,
+    haveValidatorsFailed,
+    validator: validators.get(vote.address),
+  }))
 
   return {
     isLoading,

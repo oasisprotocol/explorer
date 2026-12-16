@@ -17,12 +17,10 @@ const getConsensusEventTypeOptions = (t: TFunction, layer: Layer) => {
   const hasRofl = !!paraTimesConfig[layer]?.offerRoflTxTypes
   return Object.values(ConsensusEventType)
     .filter(type => !type.startsWith('rofl') || hasRofl)
-    .map(
-      (type): Option => ({
-        value: type,
-        label: getConsensusEventTypeLabel(t, type),
-      }),
-    )
+    .map((type): Option => ({
+      value: type,
+      label: getConsensusEventTypeLabel(t, type),
+    }))
 }
 
 export const ConsensusEventTypeFilter: FC<{

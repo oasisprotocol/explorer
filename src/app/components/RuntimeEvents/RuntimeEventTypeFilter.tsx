@@ -13,12 +13,10 @@ const getRuntimeEventTypeOptions = (t: TFunction, layer: Layer) => {
   const hasRofl = !!paraTimesConfig[layer]?.offerRoflTxTypes
   return Object.values(RuntimeEventType)
     .filter(type => !type.startsWith('rofl') || hasRofl)
-    .map(
-      (type): RuntimeEventTypeFilterOption => ({
-        value: type,
-        label: getRuntimeEventMethodLabel(t, type),
-      }),
-    )
+    .map((type): RuntimeEventTypeFilterOption => ({
+      value: type,
+      label: getRuntimeEventMethodLabel(t, type),
+    }))
 }
 
 export const RuntimeEventTypeFilter: FC<{
