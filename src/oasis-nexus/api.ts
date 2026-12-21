@@ -17,12 +17,11 @@ import { getCancelTitle, getParameterChangeTitle, getProposalTitle } from '../ap
 import { Network } from '../types/network'
 import { SearchScope } from '../types/searchScope'
 import { Ticker } from '../types/ticker'
-import { toChecksumAddress } from '@ethereumjs/util'
 import { fromBaseUnits } from '../app/utils/number-utils'
 import { getConsensusTransactionAmount, getConsensusTransactionToAddress } from '../app/utils/transaction'
 import { API_MAX_TOTAL_COUNT } from '../config'
 import { hasTextMatchesForAll } from '../app/components/HighlightedText/text-matching'
-import { decodeAbiParameters } from 'viem'
+import { checksumAddress, decodeAbiParameters } from 'viem'
 import * as oasis from '@oasisprotocol/client'
 import { yamlDump } from '../app/utils/yamlDump'
 
@@ -301,7 +300,7 @@ function fallbackEthAddress(
     isValidEthAddress(maybeMatchingEthAddr) &&
     getOasisAddressOrNull(maybeMatchingEthAddr) === oasisAddress
   ) {
-    return toChecksumAddress(maybeMatchingEthAddr)
+    return checksumAddress(maybeMatchingEthAddr)
   }
 }
 
@@ -868,7 +867,7 @@ const fixChecksumAddressInEvmEventParam = (param: generated.EvmAbiParam): genera
   param.evm_type === 'address'
     ? {
         ...param,
-        value: toChecksumAddress(param.value as string),
+        value: checksumAddress(param.value as `0x${string}`),
       }
     : param
 

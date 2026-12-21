@@ -82,7 +82,7 @@ describe('search-utils validateAndNormalize', () => {
       evmAccount.toLowerCase().replace('e', 'f'),
     )
   })
-  // TODO: validate checksums with @ethereumjs/util isValidChecksumAddress
+  // TODO: validate checksums with viem isAddress
   it.skip('invalid evm account address with random capitalization or typo', () => {
     expect(validateAndNormalize.evmAccount(evmAccount.replace('e', 'E'))).toBeUndefined()
     expect(validateAndNormalize.evmAccount(evmAccount.replace('e', 'f'))).toBeUndefined()

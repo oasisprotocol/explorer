@@ -7,7 +7,7 @@ import { Network } from '../../types/network'
 import { SearchScope } from '../../types/searchScope'
 import { specialScopePaths } from '../../config'
 import { getSearchTermFromRequest } from '../components/Search/search-utils'
-import { toChecksumAddress } from '@ethereumjs/util'
+import { checksumAddress } from 'viem'
 import { orderByLayer } from '../../types/layers'
 
 export const fixedNetwork = import.meta.env.REACT_APP_FIXED_NETWORK as Network | undefined
@@ -379,7 +379,7 @@ export const runtimeAddressParamLoader =
     const rawAddress = params[queryParam]!
     validateRuntimeAddressParam(rawAddress)
     return {
-      address: isValidEthAddress(rawAddress) ? toChecksumAddress(rawAddress) : rawAddress,
+      address: isValidEthAddress(rawAddress) ? checksumAddress(rawAddress) : rawAddress,
       searchQuery: getSearchTermFromRequest(request),
     }
   }
