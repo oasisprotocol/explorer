@@ -19,6 +19,7 @@
     "changelog": "node ./internals/scripts/changelog.js",
     "release-tag": "node ./internals/scripts/release-tag.js",
     "prettify": "prettier src internals --write",
+    "prettier-check": "prettier src internals --check",
     "test": "vitest run --exclude src/app/utils/__tests__/externalLinks.test.ts",
     "test:watch": "vitest --exclude src/app/utils/__tests__/externalLinks.test.ts",
     "test:external-links": "vitest run src/app/utils/__tests__/externalLinks.test.ts"
@@ -86,7 +87,6 @@
     "eslint": "8.57.1",
     "eslint-config-prettier": "9.1.2",
     "eslint-config-react-app": "7.0.1",
-    "eslint-plugin-prettier": "5.5.7",
     "eslint-plugin-react": "7.37.4",
     "eslint-plugin-react-hooks": "4.6.2",
     "eslint-plugin-react-refresh": "^0.4.24",
