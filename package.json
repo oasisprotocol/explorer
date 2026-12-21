@@ -41,7 +41,6 @@
     "@typescript-eslint/eslint-plugin": "7.18.0",
     "@typescript-eslint/parser": "7.18.0",
     "react-refresh": "0.16.0",
-    "jackspeak": "2.1.1",
     "eslint-plugin-react": "7.37.4",
     "@tailwindcss/oxide": "4.1.18"
   },
