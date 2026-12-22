@@ -67,6 +67,11 @@ yarn lint
 # Fix JavaScript/TypeScript linting issues that were found.
 yarn lint:fix
 
+# Check code formatting.
+yarn prettier-check
+# Format code.
+yarn prettify
+
 # Lint git commits.
 yarn lint-git
 

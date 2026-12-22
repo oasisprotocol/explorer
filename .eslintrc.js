@@ -7,7 +7,7 @@ const config = {
     'plugin:react/recommended', // https://github.com/jsx-eslint/eslint-plugin-react#list-of-supported-rules
     'plugin:@typescript-eslint/recommended', // https://typescript-eslint.io/rules/
     'react-app', // https://github.com/facebook/create-react-app/blob/main/packages/eslint-config-react-app/index.js
-    'plugin:prettier/recommended', // See .prettierrc
+    'prettier', // Turn off rules that conflict with prettier. Formatting is checked by `yarn prettier-check`
   ],
   plugins: ['react-refresh'],
 
@@ -62,10 +62,6 @@ const config = {
     '@typescript-eslint/no-empty-interface': 'off', // TODO: Enable. Empty interfaces aren't safe (equivalent to "any")
   },
   overrides: [
-    {
-      files: ['**/*.ts?(x)'],
-      rules: { 'prettier/prettier': process.env.CI ? 'error' : 'warn' },
-    },
     {
       files: ['internals/**'],
       rules: { '@typescript-eslint/no-var-requires': 'off' },

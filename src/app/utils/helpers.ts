@@ -1,4 +1,3 @@
-import { toChecksumAddress } from '@ethereumjs/util'
 import { Buffer } from 'buffer'
 import * as oasis from '@oasisprotocol/client'
 import * as oasisRT from '@oasisprotocol/client-rt'
@@ -6,6 +5,7 @@ import * as oasisRT from '@oasisprotocol/client-rt'
 // eslint-disable-next-line no-restricted-imports
 import { Address, AddressPreimage } from '../../oasis-nexus/generated/api'
 import { validateMnemonic } from 'bip39'
+import { checksumAddress } from 'viem'
 
 export const isValidBlockHeight = (blockHeight: string): boolean => /^[0-9]+$/.test(blockHeight)
 export const isValidBlockHash = (hash: string): boolean => /^[0-9a-fA-F]{64}$/.test(hash)
@@ -19,8 +19,8 @@ export const isValidOasisAddress = (addr: string): boolean => {
   }
 }
 
-// TODO: validate checksums with @ethereumjs/util isValidChecksumAddress
-export const isValidEthAddress = (hexAddress: string): boolean => {
+// TODO: validate checksums with viem isAddress
+export const isValidEthAddress = (hexAddress: string): hexAddress is `0x${string}` => {
   return /^0x[0-9a-fA-F]{40}$/.test(hexAddress)
 }
 
@@ -75,12 +75,12 @@ export const isValidTxEthHash = (hash: string): boolean => /^0x[0-9a-fA-F]{64}$/
 export const isValidTxHash = (hash: string) => isValidTxOasisHash(hash) || isValidTxEthHash(hash)
 
 // Convert data from base64 to hex
-export const base64ToHex = (base64Data: string): string =>
+export const base64ToHex = (base64Data: string): `0x${string}` =>
   `0x${Buffer.from(base64Data, 'base64').toString('hex')}`
 
 // Convert address from base64 to hex, add prefix, and convert to checksum address
 export function getEthAccountAddressFromBase64(base64Address: string): string {
-  return toChecksumAddress(base64ToHex(base64Address))
+  return checksumAddress(base64ToHex(base64Address))
 }
 
 export function getEthAccountAddressFromPreimage(preimage: AddressPreimage | undefined): string | undefined {

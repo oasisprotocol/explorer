@@ -1,5 +1,4 @@
 import { describe, it, expect, vi } from 'vitest'
-import nodeFetch from 'node-fetch'
 import * as externalLinksModule from '../externalLinks'
 
 vi.setConfig({ testTimeout: 30_000 })
@@ -29,6 +28,8 @@ describe('externalLinks', () => {
         if (!!reddit && url.startsWith(reddit)) continue // Reddit often returns 504
         if (!!twitter && url.startsWith(twitter)) continue // redirect loop
         if (url.startsWith(externalLinksModule.referrals.coinGecko)) continue // CoinGecko has CloudFlare DDOS protection
+        if (url.startsWith(externalLinksModule.faucets.oasisTestnet)) continue // CloudFlare blocks native fetch User-Agent
+        if (url.startsWith(externalLinksModule.ipfs.proxyPrefix)) continue // ipfs.io often returns 429
         if (url.startsWith('mailto')) continue // We can't test email addresses
 
         if (url.startsWith(externalLinksModule.github.commit)) {
@@ -37,9 +38,6 @@ describe('externalLinks', () => {
         if (url.startsWith(externalLinksModule.github.releaseTag)) {
           url += 'v1.2.0'
         }
-        if (url.startsWith(externalLinksModule.ipfs.proxyPrefix)) {
-          url += 'bafybeifx7yeb55armcsxwwitkymga5xf53dxiarykms3ygqic223w5sk3m'
-        }
 
         it.concurrent(
           `${linksGroupName} ${linkName} ${url}`,
@@ -47,7 +45,7 @@ describe('externalLinks', () => {
             retry: 3,
           },
           async () => {
-            const response = await nodeFetch(url, { method: 'GET' })
+            const response = await fetch(url, { method: 'GET' })
             expect(response.status).toBe(200)
           },
         )
