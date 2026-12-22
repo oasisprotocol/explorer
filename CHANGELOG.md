@@ -12,6 +12,24 @@ The format is inspired by [Keep a Changelog].
 
 <!-- TOWNCRIER -->
 
+## 1.27.1 (2026-12-22)
+
+### Internal Changes
+
+- Update dependencies
+  ([#1833](https://github.com/oasisprotocol/explorer/issues/1833),
+   [#2395](https://github.com/oasisprotocol/explorer/issues/2395),
+   [#2455](https://github.com/oasisprotocol/explorer/issues/2455),
+   [#2461](https://github.com/oasisprotocol/explorer/issues/2461),
+   [#2464](https://github.com/oasisprotocol/explorer/issues/2464),
+   [#2470](https://github.com/oasisprotocol/explorer/issues/2470),
+   [#2471](https://github.com/oasisprotocol/explorer/issues/2471),
+   [#2472](https://github.com/oasisprotocol/explorer/issues/2472),
+   [#2476](https://github.com/oasisprotocol/explorer/issues/2476),
+   [#2478](https://github.com/oasisprotocol/explorer/issues/2478),
+   [#2480](https://github.com/oasisprotocol/explorer/issues/2480),
+   [#2482](https://github.com/oasisprotocol/explorer/issues/2482))
+
 ## 1.27.0 (2026-10-02)
 
 ### Features
