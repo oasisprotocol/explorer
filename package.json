@@ -39,8 +39,8 @@
     "node": ">=24"
   },
   "resolutions": {
-    "@typescript-eslint/eslint-plugin": "7.18.0",
-    "@typescript-eslint/parser": "7.18.0",
+    "@typescript-eslint/eslint-plugin": "8.77.0",
+    "@typescript-eslint/parser": "8.77.0",
     "react-refresh": "0.16.0",
     "eslint-plugin-react": "7.37.4",
     "@tailwindcss/oxide": "4.1.18"
@@ -79,12 +79,12 @@
     "@types/node": "24.19.5",
     "@types/react": "18.3.33",
     "@types/react-dom": "18.3.7",
-    "@typescript-eslint/eslint-plugin": "7.18.0",
-    "@typescript-eslint/parser": "7.18.0",
+    "@typescript-eslint/eslint-plugin": "8.77.0",
+    "@typescript-eslint/parser": "8.77.0",
     "@vitejs/plugin-react": "^6.0.1",
     "buffer": "^6.0.3",
-    "eslint": "8.57.1",
-    "eslint-config-prettier": "9.1.2",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
     "eslint-config-react-app": "7.0.1",
     "eslint-plugin-react": "7.37.4",
     "eslint-plugin-react-hooks": "4.6.2",
