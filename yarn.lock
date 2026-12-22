@@ -1474,6 +1474,13 @@
   resolved "https://registry.yarnpkg.com/@noble/ciphers/-/ciphers-1.3.0.tgz#f64b8ff886c240e644e5573c097f86e5b43676dc"
   integrity sha512-2I0gnIVPtfnMw9ee9h1dJG7tp81+8Ob3OJb3Mv37rx5L40/b0i7djjCVvGOVqc9AEIQyvyu1i6ypKdFw8R8gQw==
 
+"@noble/curves@1.9.1":
+  version "1.9.1"
+  resolved "https://registry.yarnpkg.com/@noble/curves/-/curves-1.9.1.tgz#9654a0bc6c13420ae252ddcf975eaf0f58f0a35c"
+  integrity sha512-k11yZxZg+t+gWvBbIswW0yoJlu8cHOC7dhunwOzoWH/mXGBiYyR4YY6hAEK/3EUs4UpB8la1RfdRpeGsFHkWsA==
+  dependencies:
+    "@noble/hashes" "1.8.0"
+
 "@noble/curves@1.9.2", "@noble/curves@^1.9.1", "@noble/curves@~1.9.0":
   version "1.9.2"
   resolved "https://registry.yarnpkg.com/@noble/curves/-/curves-1.9.2.tgz#73388356ce733922396214a933ff7c95afcef911"
@@ -1498,6 +1505,13 @@
   resolved "https://registry.yarnpkg.com/@noble/hashes/-/hashes-1.3.3.tgz#39908da56a4adc270147bb07968bf3b16cfe1699"
   integrity sha512-V7/fPHgl+jsVPXqqeOzT8egNj2iBIVt+ECeMMG8TdcnTikP3oaBtUVqpT/gYCR68aEBJSF+XbYUxStjbFMqIIA==
 
+"@noble/post-quantum@0.4.1":
+  version "0.4.1"
+  resolved "https://registry.yarnpkg.com/@noble/post-quantum/-/post-quantum-0.4.1.tgz#c192781c1db9fd02f746efd16bc18cef3b0af37f"
+  integrity sha512-TRXjvnY9jAFNWbxOx+pKt21BNsCEWKFjMbIKwdx9CQXBudDanpY20EfOcooV7DIsRS/+Mf8D8utpUPjfGrQ8fA==
+  dependencies:
+    "@noble/hashes" "1.8.0"
+
 "@nodelib/fs.scandir@2.1.5":
   version "2.1.5"
   resolved "https://registry.yarnpkg.com/@nodelib/fs.scandir/-/fs.scandir-2.1.5.tgz#7619c2eb21b25483f6d167548b4cfd5a7488c3d5"
@@ -1519,21 +1533,35 @@
     "@nodelib/fs.scandir" "2.1.5"
     fastq "^1.6.0"
 
-"@oasisprotocol/client-rt@1.2.0":
-  version "1.2.0"
-  resolved "https://registry.yarnpkg.com/@oasisprotocol/client-rt/-/client-rt-1.2.0.tgz#07ce9ed31be0f8ed0c9f6462fff0354f4126e48b"
-  integrity sha512-6M9tWGQUSmSG0v/H0ZzCLi3NkDKkZZfWLUaRcy8/gTL8KsPPDysetdHden9Dk8W34/GwWCPiJLlfee/l6lLZYQ==
+"@oasisprotocol/client-rt@1.3.0":
+  version "1.3.0"
+  resolved "https://registry.yarnpkg.com/@oasisprotocol/client-rt/-/client-rt-1.3.0.tgz#28923efd5edc04bb8ddbb28c506c029e1b0b0ea5"
+  integrity sha512-YMD0kg0LFk2P0d3VhNRN7OPuX7f5UwsoDhujRa52Q2OchufPrmG9Joss/LSXvPmG0r2pr8OY02mroWa2C6V4PA==
   dependencies:
     "@noble/curves" "^1.6.0"
     "@noble/hashes" "^1.5.0"
-    "@oasisprotocol/client" "^1.2.0"
+    "@oasisprotocol/client" "^1.3.0"
     "@oasisprotocol/deoxysii" "^0.0.6"
     tweetnacl "^1.0.3"
+    viem "^2.31.3"
 
-"@oasisprotocol/client@1.2.0", "@oasisprotocol/client@^1.2.0":
+"@oasisprotocol/client@1.2.0":
   version "1.2.0"
   resolved "https://registry.yarnpkg.com/@oasisprotocol/client/-/client-1.2.0.tgz#59591890eab98f995520c5a605224caa47b255d2"
   integrity sha512-VihHaniHJqiBEREtNeH6Cx1D9GfJ5u+0ur5P0eZvG+JCLKaC0mk3E9+bh9TLMH0NblMlPxzT32KfekojEetGhA==
+  dependencies:
+    "@noble/hashes" "^1.5.0"
+    bech32 "^2.0.0"
+    bip39 "^3.1.0"
+    cborg "^2.0.3"
+    grpc-web "^1.5.0"
+    protobufjs "~7.4.0"
+    tweetnacl "^1.0.3"
+
+"@oasisprotocol/client@^1.3.0":
+  version "1.3.0"
+  resolved "https://registry.yarnpkg.com/@oasisprotocol/client/-/client-1.3.0.tgz#1bc5849400a692ba33c9ab7de376c34342e97a57"
+  integrity sha512-eKavJ97/GmdwtFVZ0OqMj5CB/zOHkDJPUZx+mjUItUMurTFc3la0PMeRPkfeDmct9+2kvP+3HsR74JiOq8uW4w==
   dependencies:
     "@noble/hashes" "^1.5.0"
     bech32 "^2.0.0"
@@ -2898,6 +2926,16 @@ abitype@1.0.8, abitype@^1.0.8:
   version "1.0.8"
   resolved "https://registry.yarnpkg.com/abitype/-/abitype-1.0.8.tgz#3554f28b2e9d6e9f35eb59878193eabd1b9f46ba"
   integrity sha512-ZeiI6h3GnW06uYDLx0etQtX/p8E24UaHHBj57RSjK7YBFe7iuVn07EDpOeP451D06sF27VOz9JJPlIKJmXgkEg==
+
+abitype@1.2.3:
+  version "1.2.3"
+  resolved "https://registry.yarnpkg.com/abitype/-/abitype-1.2.3.tgz#bec3e09dea97d99ef6c719140bee663a329ad1f4"
+  integrity sha512-Ofer5QUnuUdTFsBRwARMoWKOH1ND5ehwYhJ3OJ/BQO+StkwQjHw0XyVh4vDttzHB7QOFhPHa/o413PJ82gU/Tg==
+
+abitype@^1.2.3:
+  version "1.3.0"
+  resolved "https://registry.yarnpkg.com/abitype/-/abitype-1.3.0.tgz#39de89010dd7390ece44d5242a3aa80901cc193d"
+  integrity sha512-fk6Te+bojIFrMvMZrnOO+SxCB+RUksTGOzq/60ZRvs1L+BVzvi2bqt9L3W/17ZLdZsyM1FuYf65P5nlmoiH1Bg==
 
 acorn-jsx@^5.3.2:
   version "5.3.2"
@@ -6443,6 +6481,21 @@ own-keys@^1.0.1:
     object-keys "^1.1.1"
     safe-push-apply "^1.0.0"
 
+ox@0.16.9:
+  version "0.16.9"
+  resolved "https://registry.yarnpkg.com/ox/-/ox-0.16.9.tgz#ce3b59e39f09e475597e7bc7719a86c10ba228d4"
+  integrity sha512-uJ2EawUnUfoa3D1asTyMX3Q2lxyY8yn43Vxq6Ch1c46OUrgpRdQt109so/uIDA6uXJbcUPnHjx2A7W22mMBT9g==
+  dependencies:
+    "@adraffy/ens-normalize" "^1.11.0"
+    "@noble/ciphers" "^1.3.0"
+    "@noble/curves" "1.9.1"
+    "@noble/hashes" "^1.8.0"
+    "@noble/post-quantum" "0.4.1"
+    "@scure/bip32" "^1.7.0"
+    "@scure/bip39" "^1.6.0"
+    abitype "^1.2.3"
+    eventemitter3 "5.0.1"
+
 ox@0.8.1:
   version "0.8.1"
   resolved "https://registry.yarnpkg.com/ox/-/ox-0.8.1.tgz#c1328e4c890583b9c19d338126aef4b796d53543"
@@ -7753,6 +7806,20 @@ victory-vendor@^36.6.8:
     d3-time "^3.0.0"
     d3-timer "^3.0.1"
 
+viem@^2.31.3:
+  version "2.58.15"
+  resolved "https://registry.yarnpkg.com/viem/-/viem-2.58.15.tgz#d89d1f3e2ab7225c9551f9764ef540fde7f408d0"
+  integrity sha512-BJdchHq35RnEjJ6dkjzPQonh55do+Xa3GST77ZZKNhzuu6UEKAvir95ApNc94WQzJ8+Rv5KT6CeYWMcSkSXE4g==
+  dependencies:
+    "@noble/curves" "1.9.1"
+    "@noble/hashes" "1.8.0"
+    "@scure/bip32" "1.7.0"
+    "@scure/bip39" "1.6.0"
+    abitype "1.2.3"
+    isows "1.0.7"
+    ox "0.16.9"
+    ws "8.23.1"
+
 viem@^2.31.4:
   version "2.31.4"
   resolved "https://registry.yarnpkg.com/viem/-/viem-2.31.4.tgz#a8cce5579cc495a2586a16dd4062deecc0f53f1d"
@@ -7943,6 +8010,11 @@ ws@8.18.2, ws@^8.18.0:
   version "8.18.2"
   resolved "https://registry.yarnpkg.com/ws/-/ws-8.18.2.tgz#42738b2be57ced85f46154320aabb51ab003705a"
   integrity sha512-DMricUmwGZUVr++AEAe2uiVM7UoO9MAVZMDu05UQOaUII0lp+zOzLLU4Xqh/JvTqklB1T4uELaaPBKyjE1r4fQ==
+
+ws@8.23.1:
+  version "8.23.1"
+  resolved "https://registry.yarnpkg.com/ws/-/ws-8.23.1.tgz#7e32c1948f0a77872fa2fd0580970683986b5fdc"
+  integrity sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==
 
 xml-name-validator@^5.0.0:
   version "5.0.0"
