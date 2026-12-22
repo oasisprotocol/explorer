@@ -1530,7 +1530,20 @@
     "@oasisprotocol/deoxysii" "^0.0.6"
     tweetnacl "^1.0.3"
 
-"@oasisprotocol/client@1.2.0", "@oasisprotocol/client@^1.2.0":
+"@oasisprotocol/client@1.3.0":
+  version "1.3.0"
+  resolved "https://registry.yarnpkg.com/@oasisprotocol/client/-/client-1.3.0.tgz#1bc5849400a692ba33c9ab7de376c34342e97a57"
+  integrity sha512-eKavJ97/GmdwtFVZ0OqMj5CB/zOHkDJPUZx+mjUItUMurTFc3la0PMeRPkfeDmct9+2kvP+3HsR74JiOq8uW4w==
+  dependencies:
+    "@noble/hashes" "^1.5.0"
+    bech32 "^2.0.0"
+    bip39 "^3.1.0"
+    cborg "^2.0.3"
+    grpc-web "^1.5.0"
+    protobufjs "~7.4.0"
+    tweetnacl "^1.0.3"
+
+"@oasisprotocol/client@^1.2.0":
   version "1.2.0"
   resolved "https://registry.yarnpkg.com/@oasisprotocol/client/-/client-1.2.0.tgz#59591890eab98f995520c5a605224caa47b255d2"
   integrity sha512-VihHaniHJqiBEREtNeH6Cx1D9GfJ5u+0ur5P0eZvG+JCLKaC0mk3E9+bh9TLMH0NblMlPxzT32KfekojEetGhA==
